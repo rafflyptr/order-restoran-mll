@@ -1,0 +1,10 @@
+# depslib dependency file v1.0
+1796134876 source:c:\users\diazs\onedrive\dokumen\tugas\source code\codeblock\order-restoran-mll\main.cpp
+	"ADT.h"
+
+1796748502 c:\users\diazs\onedrive\dokumen\tugas\source code\codeblock\order-restoran-mll\adt.h
+	<iostream>
+
+1796750387 source:c:\users\diazs\onedrive\dokumen\tugas\source code\codeblock\order-restoran-mll\adt.cpp
+	"ADT.h"
+

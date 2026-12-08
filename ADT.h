@@ -46,20 +46,20 @@ struct dessert{
 };
 
 
-//Method - Procedure Parent
+//Method & Procedure Parent
 void createListOrder(listOrder &L);
 bool isEmptyOrder(listOrder L);
 adrOrder createOrder(infotypeOrder x);
+adrOrder findOrder(listOrder L, string name);
 void insertOrder(listOrder &L, adrOrder p);
 void deleteOrder(listOrder &L, string name);
 void processOrder(listOrder &L);
-adrOrder findOrder(listOrder L, string name);
 void printAllOrder(listOrder L);
 void printSpecificOrder(adrOrder p);
 float hitungTotalOrder(adrOrder p);
 
 
-//Method - Procedure Child
+//Method & Procedure Child
 void createListMenu(adrMenu &firstMenu);
 adrMenu createFnB(infotypeMenu x);
 void insertFnB(adrMenu &firstMenu, adrMenu p);
