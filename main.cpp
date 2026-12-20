@@ -70,7 +70,8 @@ int main()
 
                     if (kategori >= 1 && kategori <= 3){
                         cout << "Nama menu: ";
-                        cin >> namaMenu;
+                        cin.ignore();
+                        getline(cin, namaMenu);
                         if (kategori == 1){
                             m = findFnB(F.first, namaMenu);
                         }else if (kategori == 2){
@@ -104,7 +105,8 @@ int main()
             }else{
                 printSpecificOrder(p);
                 cout << "Nama item yang dihapus: ";
-                cin >> namaMenu;
+                cin.ignore();
+                getline(cin, namaMenu);
                 removeItemFromOrder(p, namaMenu);
             }
         }

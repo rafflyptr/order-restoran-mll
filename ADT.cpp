@@ -217,7 +217,7 @@ void printDessert(dessert DS){
 
 void initFood(foods &F){
     createListMenu(F.first);
-    insertFnB(F.first, createFnB({"Nasi_Goreng", 0, 25000}));
+    insertFnB(F.first, createFnB({"Nasi Goreng", 0, 25000}));
     insertFnB(F.first, createFnB({"Mie Goreng", 0, 23000}));
     insertFnB(F.first, createFnB({"Ayam Bakar", 0, 30000}));
     insertFnB(F.first, createFnB({"Sate Ayam", 0, 28000}));
@@ -254,6 +254,7 @@ void addItemToOrder(adrOrder &L, adrMenu menu, int quantity){
         onList->info.quantity += quantity;
         }else{
             infotypeMenu x = menu->info;
+            x.quantity = quantity;
             insertFnB(L->firstMenu, createFnB(x));
         }
         cout << quantity << "x " << menu->info.name << " ditambahkan ke pesanan " << L->info.name << "." << endl;
