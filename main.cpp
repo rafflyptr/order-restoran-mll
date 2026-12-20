@@ -104,13 +104,27 @@ int main()
                 cout << "Pesanan tidak ditemukan." << endl;
             }else{
                 printSpecificOrder(p);
-                cout << "Nama item yang dihapus: ";
-                cin.ignore();
-                getline(cin, namaMenu);
-                removeItemFromOrder(p, namaMenu);
-            }
+                int aksi;
+                cout << "1. Kurangi jumlah  2. Hapus item" << endl;
+                cout << "Pilih: ";
+                cin >> aksi;
+                if (aksi == 1 || aksi == 2){
+                    cout << "Nama item: ";
+                    cin.ignore();
+                    getline(cin, namaMenu);
+                    if (aksi == 1){
+                        int qty;
+                        cout << "Kurangi berapa: ";
+                        cin >> qty;
+                        reduceItemFromOrder(p, namaMenu, qty);
+                    }else{
+                        removeItemFromOrder(p, namaMenu);
+                    }
+                }else{
+                    cout << "Pilihan tidak valid." << endl;
+                }
         }
-        else if (pilih == 4){
+        }else if (pilih == 4){
             printAllOrder(L);
         }
         else if (pilih == 5){

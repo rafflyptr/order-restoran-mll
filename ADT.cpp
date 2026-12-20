@@ -175,6 +175,24 @@ void removeItemFromOrder(adrOrder &L, string menuName){
     }
 }
 
+void reduceItemFromOrder(adrOrder p, string menuName, int qty){
+    if (p == nullptr){
+        cout << "Pesanan tidak ditemukan." << endl;
+    }else if (qty <= 0){
+        cout << "Jumlah harus lebih dari 0." << endl;
+    }else{
+        adrMenu m = findFnB(p->firstMenu, menuName);
+        if (m == nullptr){
+            cout << "Item tidak ada di pesanan." << endl;
+        }else if (qty >= m->info.quantity){
+            deleteFnB(p->firstMenu, menuName);
+        }else{
+            m->info.quantity -= qty;
+            cout << menuName << " dikurangi " << qty << ", sisa " << m->info.quantity << "." << endl;
+        }
+    }
+}
+
 void printOrderItems(adrOrder P){
     if (P->firstMenu == nullptr){
         cout << "Belum melakukan pemesanan..." << endl;

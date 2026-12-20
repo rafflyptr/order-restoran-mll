@@ -66,6 +66,7 @@ void insertFnB(adrMenu &firstMenu, adrMenu p);
 void deleteFnB(adrMenu &firstMenu, string name);
 adrMenu findFnB(adrMenu firstMenu, string name);
 void removeItemFromOrder(adrOrder &L, string menuName);
+void reduceItemFromOrder(adrOrder p, string menuName, int qty);
 void printOrderItems(adrOrder P);
 void printFood(foods F);
 void printDrink(drinks D);
