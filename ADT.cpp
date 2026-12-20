@@ -57,8 +57,9 @@ void deleteOrder(listOrder &L, string name){
                 q->nextOrder = p->nextOrder;
                 p->nextOrder = nullptr;
                 //tanyain kak stev buat childnya harus dihapusin dlu gk?? sama boleh pake delete bawaan gk??
+                //buat clear child
             }
-            cout << "Pesanan atas nama " << p->info.name << " telah dihapus..." << endl;
+            cout << "Pesanan atas nama " << p->info.name << " telah dihapus..." << endl; //taruh di main
         }else{
             cout << "Pesanan tidak ditemukan";
         }
@@ -186,13 +187,37 @@ void printOrderItems(adrOrder P){
     }
 }
 
-void printFood(foods F);
-void printDrink(drinks D);
-void printDessert(dessert DS);
+void printFood(foods F){
+    cout << "=== DAFTAR MAKANAN ===" << endl;
+    adrMenu q = F.first;
+    while (q != nullptr){
+        cout << "- " << q->info.name << " (" << q->info.price << ")" << endl;
+        q = q->nextMenu;
+    }
+}
+
+void printDrink(drinks D){
+    cout << "=== DAFTAR MINUMAN ===" << endl;
+    adrMenu q = D.first;
+    while (q != nullptr){
+        cout << "- " << q->info.name << " (" << q->info.price << ")" << endl;
+        q = q->nextMenu;
+    }
+}
+
+void printDessert(dessert DS){
+    cout << "=== DAFTAR DESSERT ===" << endl;
+    adrMenu q = DS.first;
+    while (q != nullptr){
+        cout << "- " << q->info.name << " (" << q->info.price << ")" << endl;
+        q = q->nextMenu;
+    }
+
+}
 
 void initFood(foods &F){
     createListMenu(F.first);
-    insertFnB(F.first, createFnB({"Nasi Goreng", 0, 25000}));
+    insertFnB(F.first, createFnB({"Nasi_Goreng", 0, 25000}));
     insertFnB(F.first, createFnB({"Mie Goreng", 0, 23000}));
     insertFnB(F.first, createFnB({"Ayam Bakar", 0, 30000}));
     insertFnB(F.first, createFnB({"Sate Ayam", 0, 28000}));
@@ -214,4 +239,23 @@ void initDessert(dessert *DS){
     insertFnB(DS->first, createFnB({"Pudding", 0, 10000}));
 }
 
-void addItemToOrder(adrOrder &L, adrMenu menu, int quantity);
+void addItemToOrder(adrOrder &L, adrMenu menu, int quantity){
+    if (L == nullptr){
+        cout << "Pesanan tidak ditemukan." << endl;
+    }else if (menu == nullptr){
+        cout << "Menu tidak ditemukan." << endl;
+        return;
+    }else if (quantity <= 0){
+        cout << "Jumlah harus lebih dari 0." << endl;
+        return;
+    }else{
+        adrMenu onList = findFnB(L->firstMenu, menu->info.name);
+        if (onList!= nullptr){
+        onList->info.quantity += quantity;
+        }else{
+            infotypeMenu x = menu->info;
+            insertFnB(L->firstMenu, createFnB(x));
+        }
+        cout << quantity << "x " << menu->info.name << " ditambahkan ke pesanan " << L->info.name << "." << endl;
+    }
+}
